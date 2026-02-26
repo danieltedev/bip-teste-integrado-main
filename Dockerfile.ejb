@@ -1,0 +1,48 @@
+# Build stage
+FROM maven:3.9-eclipse-temurin-17-alpine AS build
+WORKDIR /build
+
+COPY pom.xml .
+COPY ejb-module/pom.xml ejb-module/
+
+# Remover backend do build
+RUN sed -i '/<module>backend-module<\/module>/d' pom.xml
+
+# Download dependencies (com cache Maven)
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn dependency:go-offline -B
+
+# Copy source and build
+COPY ejb-module/src ejb-module/src/
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn clean package -B -DskipTests
+
+# WildFly runtime
+FROM quay.io/wildfly/wildfly:27.0.0.Final-jdk17
+
+# Adicionar PostgreSQL driver como módulo
+USER root
+RUN mkdir -p /opt/jboss/wildfly/modules/system/layers/base/org/postgresql/main
+ADD https://jdbc.postgresql.org/download/postgresql-42.7.1.jar /opt/jboss/wildfly/modules/system/layers/base/org/postgresql/main/
+RUN chown -R jboss:jboss /opt/jboss/wildfly/modules
+
+USER jboss
+
+# Copy module.xml for PostgreSQL
+COPY --chown=jboss:jboss wildfly-module.xml /opt/jboss/wildfly/modules/system/layers/base/org/postgresql/main/module.xml
+
+# Copy standalone configuration
+COPY --chown=jboss:jboss standalone.xml /opt/jboss/wildfly/standalone/configuration/
+
+# Copy EJB JAR
+COPY --from=build --chown=jboss:jboss /build/ejb-module/target/*.jar /opt/jboss/wildfly/standalone/deployments/
+
+# Expose ports: 8080 (HTTP), 4447 (EJB remoting), 9990 (management)
+EXPOSE 8080 4447 9990
+
+# Start WildFly with all interfaces bound to accept remote connections
+CMD ["/opt/jboss/wildfly/bin/standalone.sh", "-b", "0.0.0.0", "-bmanagement", "0.0.0.0"]
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=3 \
+  CMD curl -f http://localhost:9990/health || exit 1

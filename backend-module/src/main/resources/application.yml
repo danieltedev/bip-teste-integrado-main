@@ -1,0 +1,73 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: bip-backend-service
+  
+  # Profile ativo (dev, prod)
+  profiles:
+    active: dev
+  
+  # Configuração de logs
+  output:
+    ansi:
+      enabled: ALWAYS
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.example.backend: DEBUG
+    com.example.ejb: DEBUG
+    org.apache.openejb: INFO
+    org.springframework: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# EJB Remote Configuration (WildFly - desenvolvimento local)
+ejb:
+  server:
+    host: ${EJB_SERVER_HOST:localhost}
+    port: ${EJB_SERVER_PORT:8080}
+
+# Configurações do SpringDoc OpenAPI/Swagger
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operationsSorter: method
+    tagsSorter: alpha
+    docExpansion: none
+    defaultModelsExpandDepth: 1
+    defaultModelExpandDepth: 1
+    displayRequestDuration: true
+  show-actuator: false
+  
+---
+# Profile de desenvolvimento
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+logging:
+  level:
+    com.example: DEBUG
+
+---
+# Profile de produção
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+logging:
+  level:
+    root: WARN
+    com.example: INFO

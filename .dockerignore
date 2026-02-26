@@ -1,0 +1,64 @@
+# Arquivos desnecessários no build Docker
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Documentação (não necessária no container)
+docs/
+*.md
+DOCUMENTACAO_COMPLETA.txt
+
+# Frontend (será buildado separadamente)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Database
+db/
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# CI/CD
+.github/
+
+# Scripts de build locais
+build.sh
+build.bat
+test-swagger.sh
+test-swagger.bat

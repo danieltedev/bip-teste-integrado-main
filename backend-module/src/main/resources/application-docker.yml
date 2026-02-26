@@ -1,0 +1,64 @@
+# Configuração específica para ambiente Docker
+# Ativado via: SPRING_PROFILES_ACTIVE=docker
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: bip-backend-service
+  
+  # Configuração de logs para Docker
+  output:
+    ansi:
+      enabled: NEVER  # Desabilita cores no Docker log
+
+# Logging otimizado para Docker
+logging:
+  level:
+    root: INFO
+    com.example.backend: INFO
+    com.example.ejb: INFO
+    org.apache.openejb: WARN
+    org.springframework: WARN
+    org.hibernate: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# EJB Remote Configuration (WildFly)
+ejb:
+  server:
+    host: ${EJB_SERVER_HOST:ejb-server}
+    port: ${EJB_SERVER_PORT:8080}
+
+# SpringDoc OpenAPI/Swagger
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operationsSorter: method
+    tagsSorter: alpha
+    docExpansion: none
+    defaultModelsExpandDepth: 1
+    defaultModelExpandDepth: 1
+    displayRequestDuration: true
+  show-actuator: false
+
+# Spring Boot Actuator para Health Checks
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+  health:
+    defaults:
+      enabled: true

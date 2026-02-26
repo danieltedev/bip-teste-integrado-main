@@ -1,0 +1,140 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Gerenciamento de Benefícios</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <!-- Filters and Search -->
+    <div class="filters-section">
+      <mat-form-field class="search-field">
+        <mat-label>Buscar por nome</mat-label>
+        <input
+          matInput
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="buscarPorNome()"
+          placeholder="Digite o nome do benefício"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          (click)="buscarPorNome()"
+          matTooltip="Buscar"
+        >
+          <mat-icon>search</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <mat-slide-toggle
+        [(ngModel)]="apenasAtivos"
+        (change)="toggleAtivos()"
+        class="toggle-ativos"
+      >
+        Apenas Ativos
+      </mat-slide-toggle>
+
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="criar()"
+        class="btn-novo"
+      >
+        <mat-icon>add</mat-icon>
+        Novo Benefício
+      </button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+      <table mat-table [dataSource]="(beneficios$ | async) || []" class="full-width-table">
+        <!-- ID Column -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let beneficio">{{ beneficio.id }}</td>
+        </ng-container>
+
+        <!-- Nome Column -->
+        <ng-container matColumnDef="nome">
+          <th mat-header-cell *matHeaderCellDef>Nome</th>
+          <td mat-cell *matCellDef="let beneficio">{{ beneficio.nome }}</td>
+        </ng-container>
+
+        <!-- Valor Column -->
+        <ng-container matColumnDef="valor">
+          <th mat-header-cell *matHeaderCellDef>Valor</th>
+          <td mat-cell *matCellDef="let beneficio">
+            {{ formatarValor(beneficio.valor) }}
+          </td>
+        </ng-container>
+
+        <!-- Ativo Column -->
+        <ng-container matColumnDef="ativo">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let beneficio">
+            <span [class]="'status-badge ' + (beneficio.ativo ? 'active' : 'inactive')">
+              {{ beneficio.ativo ? 'Ativo' : 'Inativo' }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Ações</th>
+          <td mat-cell *matCellDef="let beneficio">
+            <div class="action-buttons">
+              <button
+                mat-icon-button
+                color="primary"
+                (click)="editar(beneficio.id)"
+                matTooltip="Editar"
+              >
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button
+                mat-icon-button
+                color="accent"
+                (click)="transferir(beneficio)"
+                [disabled]="!beneficio.ativo"
+                matTooltip="Transferir"
+              >
+                <mat-icon>swap_horiz</mat-icon>
+              </button>
+
+              <button
+                mat-icon-button
+                color="warn"
+                (click)="desativar(beneficio)"
+                [disabled]="!beneficio.ativo"
+                matTooltip="Desativar"
+              >
+                <mat-icon>block</mat-icon>
+              </button>
+
+              <button
+                mat-icon-button
+                color="warn"
+                (click)="deletar(beneficio)"
+                matTooltip="Deletar"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <!-- No Data Row -->
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+            <div class="no-data">
+              <mat-icon>info</mat-icon>
+              <p>Nenhum benefício encontrado</p>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>

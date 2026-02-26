@@ -1,0 +1,150 @@
+.dashboard-container {
+  padding: 20px;
+}
+
+.dashboard-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 32px;
+  color: rgba(0, 0, 0, 0.87);
+  
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  }
+  
+  .stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    
+    mat-icon {
+      font-size: 32px;
+      width: 32px;
+      height: 32px;
+      color: white;
+    }
+    
+    &.active {
+      background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+    }
+    
+    &.total {
+      background: linear-gradient(135deg, #2196f3 0%, #42a5f5 100%);
+    }
+    
+    &.average {
+      background: linear-gradient(135deg, #ff9800 0%, #ffa726 100%);
+    }
+  }
+  
+  .stat-content {
+    flex: 1;
+  }
+  
+  .stat-label {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.6);
+    margin-bottom: 8px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .stat-value {
+    font-size: 28px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.87);
+  }
+}
+
+.loading-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  color: rgba(0, 0, 0, 0.54);
+  text-align: center;
+  
+  mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+  
+  p {
+    font-size: 18px;
+    margin: 0;
+  }
+}
+
+.info-card {
+  mat-card-header {
+    margin-bottom: 16px;
+  }
+  
+  mat-card-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    
+    mat-icon {
+      color: #2196f3;
+    }
+  }
+  
+  mat-card-content {
+    p {
+      line-height: 1.6;
+      color: rgba(0, 0, 0, 0.7);
+      margin-bottom: 16px;
+    }
+    
+    ul {
+      padding-left: 24px;
+      
+      li {
+        line-height: 1.8;
+        color: rgba(0, 0, 0, 0.7);
+        margin-bottom: 8px;
+        
+        strong {
+          color: rgba(0, 0, 0, 0.87);
+        }
+      }
+    }
+  }
+}

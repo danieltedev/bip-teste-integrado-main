@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ejb-jar xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/ejb-jar_4_0.xsd"
+         version="4.0">
+
+    <enterprise-beans>
+        <session>
+            <ejb-name>BeneficioEjbService</ejb-name>
+            <ejb-class>com.example.ejb.BeneficioEjbService</ejb-class>
+            <business-remote>com.example.ejb.BeneficioEjbServiceRemote</business-remote>
+            <session-type>Stateless</session-type>
+        </session>
+    </enterprise-beans>
+</ejb-jar>

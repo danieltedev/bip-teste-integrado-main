@@ -1,0 +1,84 @@
+/* Material Theme Custom Styles */
+
+/* Snackbar Styles */
+.success-snackbar {
+  background-color: #4caf50 !important;
+  color: white !important;
+  
+  .mat-mdc-snack-bar-label {
+    color: white !important;
+  }
+  
+  .mat-mdc-button {
+    color: white !important;
+  }
+}
+
+.error-snackbar {
+  background-color: #f44336 !important;
+  color: white !important;
+  
+  .mat-mdc-snack-bar-label {
+    color: white !important;
+  }
+  
+  .mat-mdc-button {
+    color: white !important;
+  }
+}
+
+.info-snackbar {
+  background-color: #2196f3 !important;
+  color: white !important;
+  
+  .mat-mdc-snack-bar-label {
+    color: white !important;
+  }
+  
+  .mat-mdc-button {
+    color: white !important;
+  }
+}
+
+/* Dialog Styles */
+.mat-mdc-dialog-container {
+  .mat-mdc-dialog-surface {
+    border-radius: 8px !important;
+  }
+}
+
+/* Table Styles */
+.mat-mdc-table {
+  .mat-mdc-header-row {
+    background-color: #f5f5f5;
+  }
+  
+  .mat-mdc-row {
+    &:hover {
+      background-color: #fafafa;
+    }
+  }
+}
+
+/* Form Field Styles */
+.mat-mdc-form-field {
+  .mat-mdc-form-field-error {
+    font-size: 12px;
+  }
+}
+
+/* Button Styles */
+.mat-mdc-raised-button {
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Card Styles */
+.mat-mdc-card {
+  border-radius: 8px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15) !important;
+  }
+}

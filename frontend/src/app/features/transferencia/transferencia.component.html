@@ -1,0 +1,135 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon>swap_horiz</mat-icon>
+      Transferência entre Benefícios
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="transferenciaForm" (ngSubmit)="transferir()">
+      <div class="form-container">
+        <!-- Origem Select -->
+        <mat-form-field class="form-field-full-width">
+          <mat-label>De (Origem)</mat-label>
+          <mat-select
+            formControlName="fromId"
+            (selectionChange)="onOrigemChange()"
+            placeholder="Selecione o benefício de origem"
+          >
+            <mat-option *ngFor="let beneficio of beneficiosOrigem()" [value]="beneficio.id">
+              {{ beneficio.nome }} - {{ formatarValor(beneficio.valor) }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>account_balance_wallet</mat-icon>
+          <mat-error *ngIf="transferenciaForm.get('fromId')?.invalid">
+            {{ getErrorMessage('fromId') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Preview Origem -->
+        <div class="preview-card" *ngIf="beneficioOrigem()">
+          <div class="preview-header">
+            <span class="preview-label">Saldo Atual:</span>
+            <span class="preview-value">{{ formatarValor(beneficioOrigem()!.valor) }}</span>
+          </div>
+          <div class="preview-header" *ngIf="transferenciaForm.get('amount')?.value > 0">
+            <span class="preview-label">Saldo Final:</span>
+            <span class="preview-value" [class.negative]="calcularSaldoFinal(beneficioOrigem(), true) < 0">
+              {{ formatarValor(calcularSaldoFinal(beneficioOrigem(), true)) }}
+            </span>
+          </div>
+          <div class="warning" *ngIf="calcularSaldoFinal(beneficioOrigem(), true) < 0">
+            <mat-icon>warning</mat-icon>
+            Saldo insuficiente!
+          </div>
+        </div>
+
+        <!-- Valor Field -->
+        <mat-form-field class="form-field-full-width">
+          <mat-label>Valor a Transferir</mat-label>
+          <input
+            matInput
+            type="number"
+            formControlName="amount"
+            placeholder="0.00"
+            step="0.01"
+            min="0.01"
+          />
+          <span matPrefix>R$&nbsp;</span>
+          <mat-icon matPrefix>attach_money</mat-icon>
+          <mat-error *ngIf="transferenciaForm.get('amount')?.invalid">
+            {{ getErrorMessage('amount') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Destino Select -->
+        <mat-form-field class="form-field-full-width">
+          <mat-label>Para (Destino)</mat-label>
+          <mat-select
+            formControlName="toId"
+            (selectionChange)="onDestinoChange()"
+            placeholder="Selecione o benefício de destino"
+            [disabled]="!transferenciaForm.get('fromId')?.value"
+          >
+            <mat-option *ngFor="let beneficio of beneficiosDestino()" [value]="beneficio.id">
+              {{ beneficio.nome }} - {{ formatarValor(beneficio.valor) }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>account_balance_wallet</mat-icon>
+          <mat-error *ngIf="transferenciaForm.get('toId')?.invalid">
+            {{ getErrorMessage('toId') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Preview Destino -->
+        <div class="preview-card" *ngIf="beneficioDestino()">
+          <div class="preview-header">
+            <span class="preview-label">Saldo Atual:</span>
+            <span class="preview-value">{{ formatarValor(beneficioDestino()!.valor) }}</span>
+          </div>
+          <div class="preview-header" *ngIf="transferenciaForm.get('amount')?.value > 0">
+            <span class="preview-label">Saldo Final:</span>
+            <span class="preview-value positive">
+              {{ formatarValor(calcularSaldoFinal(beneficioDestino(), false)) }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box" *ngIf="beneficioOrigem() && beneficioDestino() && transferenciaForm.get('amount')?.value > 0">
+          <mat-icon>info</mat-icon>
+          <div>
+            <p><strong>Resumo da Transferência:</strong></p>
+            <ul>
+              <li>De: {{ beneficioOrigem()!.nome }}</li>
+              <li>Para: {{ beneficioDestino()!.nome }}</li>
+              <li>Valor: {{ formatarValor(transferenciaForm.get('amount')?.value) }}</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button
+            mat-button
+            type="button"
+            (click)="voltar()"
+          >
+            <mat-icon>arrow_back</mat-icon>
+            Cancelar
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="transferenciaForm.invalid || calcularSaldoFinal(beneficioOrigem(), true) < 0"
+          >
+            <mat-icon>swap_horiz</mat-icon>
+            Transferir
+          </button>
+        </div>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

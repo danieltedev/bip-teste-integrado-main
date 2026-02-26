@@ -1,0 +1,68 @@
+<div class="dashboard-container">
+  <h1 class="dashboard-title">
+    <mat-icon>dashboard</mat-icon>
+    Dashboard - Visão Geral
+  </h1>
+
+  <div class="dashboard-cards" *ngIf="estatisticas$ | async as estatisticas">
+    <!-- Card: Total de Benefícios Ativos -->
+    <mat-card class="stat-card">
+      <div class="stat-icon active">
+        <mat-icon>verified</mat-icon>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Benefícios Ativos</div>
+        <div class="stat-value">{{ estatisticas.totalAtivos }}</div>
+      </div>
+    </mat-card>
+
+    <!-- Card: Valor Total -->
+    <mat-card class="stat-card">
+      <div class="stat-icon total">
+        <mat-icon>account_balance</mat-icon>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Valor Total</div>
+        <div class="stat-value">{{ formatarValor(estatisticas.valorTotal) }}</div>
+      </div>
+    </mat-card>
+
+    <!-- Card: Valor Médio -->
+    <mat-card class="stat-card">
+      <div class="stat-icon average">
+        <mat-icon>analytics</mat-icon>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Valor Médio</div>
+        <div class="stat-value">{{ formatarValor(estatisticas.valorMedio) }}</div>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="(estatisticas$ | async) === null">
+    <mat-icon>info</mat-icon>
+    <p>Nenhuma estatística disponível no momento.</p>
+  </div>
+
+  <!-- Information Card -->
+  <mat-card class="info-card" *ngIf="estatisticas$ | async">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>info</mat-icon>
+        Informações
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>
+        Este dashboard apresenta uma visão geral dos benefícios cadastrados no sistema.
+        As estatísticas são atualizadas em tempo real e consideram apenas os benefícios ativos.
+      </p>
+      <ul>
+        <li><strong>Benefícios Ativos:</strong> Quantidade de benefícios que estão atualmente ativos no sistema.</li>
+        <li><strong>Valor Total:</strong> Soma dos valores de todos os benefícios ativos.</li>
+        <li><strong>Valor Médio:</strong> Média aritmética dos valores dos benefícios ativos.</li>
+      </ul>
+    </mat-card-content>
+  </mat-card>
+</div>
